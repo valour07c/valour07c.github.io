@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Chavan portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: single column, hero with terminal card, learning path drawn as a CI pipeline */
+:root{--bg:#07100c;--panel:#0d1a13;--line:#1d3528;--fg:#e4f1e9;--mute:#93ad9f;--green:#3ddc84;--ink:#04120a;
+--head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-block:14px}
+.logo{font:600 15px var(--mono);color:var(--green)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:14px}
+a{color:inherit;text-decoration:none}
+nav a:hover{color:var(--green)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:72px}
+.hero>*{min-width:0}
+h1{font:700 clamp(40px,8vw,68px)/1.05 var(--head);margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--green)}
+h2{font:700 28px var(--head);margin:0 0 8px}
+h3{font:500 18px var(--head);margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+.mute{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:11px 20px;border-radius:6px;border:1px solid var(--green);font-weight:600;font-size:14px}
+.btn.fill{background:var(--green);color:var(--ink)}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;font:13px/1.9 var(--mono);overflow:hidden}
+.term .bar{padding:8px 16px;border-bottom:1px solid var(--line);color:var(--mute)}
+.term .in{padding:16px;overflow-wrap:anywhere}
+.term b{color:var(--green);font-weight:600}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--green);vertical-align:middle;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+section{padding-block:56px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.pipe{list-style:none;padding:0;margin:28px 0 0}
+.pipe li{position:relative;padding:0 0 26px 36px}
+.pipe li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;border:2px solid var(--green);background:var(--bg)}
+.pipe li:not(:last-child)::after{content:"";position:absolute;left:6px;top:21px;bottom:0;width:2px;background:var(--line)}
+.pipe small{font:12px var(--mono);color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.card:hover{border-color:var(--green)}
+.tag{display:inline-block;font:12px var(--mono);color:var(--green);margin-bottom:12px}
+.contact{display:grid;gap:10px;margin-top:22px;font:14px var(--mono);overflow-wrap:anywhere}
+.contact a{text-decoration:underline;text-underline-offset:3px}
+.contact b{color:var(--green);display:inline-block;min-width:90px;font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{padding-block:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+body{margin:0}
+</style>
+</head>
+<body>
+
+<header><nav class="wrap">
+  <a class="logo" href="#top">chetan@cloud:~$</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#path">Roadmap</a></li><li><a href="#projects">Projects</a></li><li><a href="#interests">Interests</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Chetan <span>Chavan</span></h1>
+    <p>First-year B.Tech Information Technology student, working towards a career in <strong>Cloud and DevOps</strong>.</p>
+    <p class="mute">I want to learn how software gets built, shipped and kept running.</p>
+    <div class="btns"><a class="btn fill" href="#projects">View projects</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+  <div class="term" aria-label="Profile summary">
+    <div class="bar">profile.sh</div>
+    <div class="in"><b>$</b> whoami<br>chetan-chavan<br><b>$</b> cat degree.txt<br>B.Tech IT, 1st year<br><b>$</b> echo $GOAL<br>Cloud / DevOps Engineer<br><b>$</b> <span class="cursor"></span></div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p>I am in my first year of IT engineering. My focus is building strong fundamentals first: Linux, networking and programming. Then I will move to containers, automation and cloud platforms.</p>
+  <p class="mute">I am looking to learn from real projects, communities and, when ready, internships.</p>
+</div></section>
+
+<section id="path"><div class="wrap">
+  <h2>Learning roadmap</h2>
+  <p class="mute">The order I plan to follow, laid out like a deployment pipeline.</p>
+  <ol class="pipe">
+    <li><small>stage 1</small><h3>Linux and shell scripting</h3><p class="mute">Commands, permissions, processes, Bash.</p></li>
+    <li><small>stage 2</small><h3>Git, networking and Python</h3><p class="mute">Version control, DNS, HTTP, TCP/IP, small automation scripts.</p></li>
+    <li><small>stage 3</small><h3>Docker and CI/CD</h3><p class="mute">Containers and pipelines with GitHub Actions.</p></li>
+    <li><small>stage 4</small><h3>Cloud platform</h3><p class="mute">AWS basics: compute, storage, IAM, networking.</p></li>
+    <li><small>stage 5</small><h3>Terraform and Kubernetes</h3><p class="mute">Infrastructure as code and orchestration.</p></li>
+  </ol>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="mute">What I am building and what comes next.</p>
+  <div class="grid">
+    <article class="card"><span class="tag">this site</span><h3>Personal portfolio</h3><p class="mute">A static, responsive website in HTML and CSS.</p></article>
+    <article class="card"><span class="tag">planned</span><h3>Server health script</h3><p class="mute">Bash script that reports CPU, memory and disk usage.</p></article>
+    <article class="card"><span class="tag">planned</span><h3>Auto deploy pipeline</h3><p class="mute">Publish this site automatically on every Git push.</p></article>
+  </div>
+</div></section>
+
+<section id="interests"><div class="wrap">
+  <h2>Beyond the cloud</h2>
+  <p class="mute">Technology areas I am curious about and want to explore.</p>
+  <div class="grid">
+    <article class="card"><h3>UAVs and drones</h3><p class="mute">How unmanned aircraft fly, sense and navigate.</p></article>
+    <article class="card"><h3>Satellite-linked systems</h3><p class="mute">Satellite communication and positioning for remote drone operations.</p></article>
+    <article class="card"><h3>Defence technology</h3><p class="mute">Engineering that supports national security, including secure and reliable systems.</p></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="mute">Open to connecting with students, mentors and teams.</p>
+  <div class="contact">
+    <div><b>Email</b> <a href="mailto:chetan7567c@gmail.com">chetan7567c@gmail.com</a></div>
+    <div><b>GitHub</b> <a href="https://github.com/valour07c" target="_blank" rel="noopener">github.com/valour07c</a></div>
+    <div><b>LinkedIn</b> <a href="https://www.linkedin.com/in/chetan-chavan-0a8a91264" target="_blank" rel="noopener">linkedin.com/in/chetan-chavan-0a8a91264</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Chetan Chavan</div></footer>
+</body>
+</html>
